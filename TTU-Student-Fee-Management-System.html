@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TTU-Student-Fee-Management-System </title>
+    <link rel="stylesheet" href="TTU-Student-Fee-Management-System.css">
+
+</head>
+
+<body>
+    <div class="sidebar">
+
+        <!---- University Branding -->
+        <div class="sidebar-header">
+            <h2>TTU Fee System</h2>
+            <p>Takoradi Techniacl University</p>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav>
+            <ul>
+                <li><a href="#" class="nav-link active" data-section="dashboard">Dashboard</a></li>
+                <li><a href="#" class="nav-link" data-section="students">Students</a></li>
+                <li><a href="#" class="nav-link" data-section="payments">Payments</a></li>
+                <li><a href="#" class="nav-link" data-section="fees">Fees</a></li>
+                <li><a href="#" class="nav-link" data-section="reports">Reports</a></li>
+                <li><a href="#" class="nav-link" data-section="settings">Settings</a></li>
+            </ul>
+        </nav>
+
+        <!-- Admin Profile -->
+        <div class="admin-profile">
+            <h4>Abubakar Yakubu</h4>
+            <p>Admin</p>
+        </div>
+
+    </div>
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <!-- Top Navigation -->
+        <header class="top-header">
+
+            <!-- Page Title -->
+            <div class="page-title">
+                <h2>Student Fee Management System</h2>
+
+            </div>
+
+            <!-- Admin Information -->
+            <div class="header-admin">
+                <h4>Welcome Admin </h4>
+                <p>Manage Students,fees,and payment efficiently</p>
+            </div>
+
+        </header>
+
+
+        <!-- Dashboard Summary -->
+        <section class="dashboard-cards">
+
+            <!-- Card 1 -->
+            <div class="card">
+                <h3>Total Students</h3>
+                <p id="totalStudents">1,245</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <h3>Total Fees</h3>
+                <p id="totalFees">GH₵1,245,000</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <h3>Total Paid</h3>
+                <p id="totalPaid">GH₵960,500</p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card">
+                <h3>Outstanding </h3>
+                <p id="outstandingBalance">GH₵284,500</p>
+            </div>
+
+        </section>
+        <!-- Add New Payment -->
+        <section class="payment-form">
+
+            <h3>Add New Payment</h3>
+
+            <form id="paymentForm">
+
+                <input type="text" id="studentName" placeholder="Student Name" required>
+
+                <input type="text" id="studentID" placeholder="Student ID" required>
+                <input type="number" id="tuitionFee" placeholder="Total Tuition Fee" required>
+
+                <input type="number" id="amountPaid" placeholder="Amount Paid" required>
+
+                <input type="date" id="paymentDate" required>
+
+                <select id="paymentStatus" required>
+                    <option value="">Select Payment Status</option>
+                    <option value="Paid">Paid</option>
+                    <option value="Pending">Pending</option>
+                </select>
+
+                <button type="submit">Add Payment</button>
+
+            </form>
+
+        </section>
+
+        <!-- Recent Payments -->
+        <section class="recent-payments">
+
+            <div class="section-header">
+                <h3>Recent Payments</h3>
+
+                <input type="text" id="paymentSearch" placeholder="Search student...">
+            </div>
+
+            <table>
+                <thead>
+
+
+                    <th>Student Name</th>
+                    <th>Student ID</th>
+                    <th>Tuition Fees</th>
+                    <th>Amount Paid</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+
+                </thead>
+                <tbody>
+
+                    <td>Abubakar Yakubu</td>
+                    <td>TTU/2024/001</td>
+                    <td>GH₵5,000</td>
+                    <td>GH₵2,000</td>
+                    <td>30 Nov 2026</td>
+                    <td>Paid</td>
+
+
+
+                </tbody>
+            </table>
+        </section>
+    </div>
+    <script src="TTU-Student-Fee-Management-System.js"></script>
+</body>
+
+</html>
