@@ -12,7 +12,7 @@ A web based system designed to manage student information, tuition fees and paym
   -CSS
   -JAVASCRIPT
 
-  #How to Run
+  
   ##Author 
   Abubakar Yakub
   
