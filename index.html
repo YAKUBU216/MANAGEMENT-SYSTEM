@@ -20,18 +20,21 @@
 
         <!-- Navigation Menu -->
         <nav>
-            <ul>
-                <li><a href="#" class="nav-link active" data-section="dashboard">Dashboard</a></li>
-                <li><a href="#" class="nav-link" data-section="students">Students</a></li>
-                <li><a href="#" class="nav-link" data-section="payments">Payments</a></li>
-                <li><a href="#" class="nav-link" data-section="fees">Fees</a></li>
-                <li><a href="#" class="nav-link" data-section="reports">Reports</a></li>
-                <li><a href="#" class="nav-link" data-section="settings">Settings</a></li>
-            </ul>
+     
+    <ul>
+        <li><a href="#dashboard" class="nav-link active" data-section="dashboard">Dashboard</a></li>
+        <li><a href="#students" class="nav-link" data-section="students">Students</a></li>
+        <li><a href="#payments" class="nav-link" data-section="payments">Payments</a></li>
+        <li><a href="#fees" class="nav-link" data-section="fees">Fees</a></li>
+        <li><a href="#reports" class="nav-link" data-section="reports">Reports</a></li>
+        <li><a href="#settings" class="nav-link" data-section="settings">Settings</a></li>
+    </ul>
+
+
         </nav>
 
         <!-- Admin Profile -->
-        <div class="admin-profile">
+       <div class="admin-profile">
             <h4>Abubakar Yakubu</h4>
             <p>Admin</p>
         </div>
@@ -42,7 +45,6 @@
 
         <!-- Top Navigation -->
         <header class="top-header">
-
             <!-- Page Title -->
             <div class="page-title">
                 <h2>Student Fee Management System</h2>
@@ -59,14 +61,17 @@
 
 
         <!-- Dashboard Summary -->
-        <section class="dashboard-cards">
+       <!-- Dashboard Section -->
+<section id="dashboard" class="content-section">
+    
+    <!-- Dashboard Summary -->
+    <section class="dashboard-cards">
 
             <!-- Card 1 -->
             <div class="card">
                 <h3>Total Students</h3>
                 <p id="totalStudents">1,245</p>
             </div>
-
             <!-- Card 2 -->
             <div class="card">
                 <h3>Total Fees</h3>
@@ -86,6 +91,7 @@
             </div>
 
         </section>
+        
         <!-- Add New Payment -->
         <section class="payment-form">
 
@@ -106,11 +112,12 @@
                     <option value="">Select Payment Status</option>
                     <option value="Paid">Paid</option>
                     <option value="Pending">Pending</option>
+                      <option value="Fully Paid">Fully Paid</option>
                 </select>
 
                 <button type="submit">Add Payment</button>
 
-            </form>
+           </form>
 
         </section>
 
@@ -138,8 +145,7 @@
                 </thead>
                 <tbody>
 
-                    <td>Abubakar Yakubu</td>
-                    <td>TTU/2024/001</td>
+                    <td>Abubakar Yakubu</td>                    <td>TTU/2024/001</td>
                     <td>GH₵5,000</td>
                     <td>GH₵2,000</td>
                     <td>30 Nov 2026</td>
@@ -147,11 +153,10 @@
 
 
 
-                </tbody>
-            </table>
+                </tbody>            </table>
         </section>
     </div>
     <script src="TTU-Student-Fee-Management-System.js"></script>
-</body>
+body>
 
 </html>

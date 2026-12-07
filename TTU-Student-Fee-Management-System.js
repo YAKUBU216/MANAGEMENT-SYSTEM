@@ -51,10 +51,11 @@ paymentForm.addEventListener("submit", function (event) {
         status = "Unpaid";
     } else if (amount < tuitionFee) {
         status = "Partially Paid";
-    } else {
-        status = "Paid";
+    } else if(amount === tuitionFee) {
+        status = " fully Paid";
+    }else if(amount >tuitionFee ){
+        alert("Amount paid cannot exceed tuition fee.");
     }
-
     // Create a new table row
     const newRow = document.createElement("tr");
 
@@ -89,7 +90,6 @@ const totalStudents = document.getElementById("totalStudents");
 const totalFeesElement = document.getElementById("totalFees");
 const totalPaid = document.getElementById("totalPaid");
 const outstandingBalance = document.getElementById("outstandingBalance");
-
 
 
 
@@ -136,7 +136,7 @@ function savePayments() {
         const newRow = document.createElement("tr");
 
         newRow.innerHTML = `
-            <td>${payment.name}</td>
+           <td>${payment.name}</td>
             <td>${payment.studentID}</td>
             <td>${payment.tuitionFee}</td>
             <td>${payment.amountPaid}</td>
@@ -246,3 +246,58 @@ tableBody.addEventListener("click", function(event) {
 const navLinks = document.querySelectorAll(".nav-link");
 
 console.log(navLinks);
+
+
+//payment search
+// Find an existing student
+const findStudentBtn = document.getElementById("findStudentBtn");
+
+findStudentBtn.addEventListener("click", function () {
+
+    const searchValue = searchInput.value.trim().toLowerCase();
+
+    if (searchValue === "") {
+        alert("Enter a student name or ID.");
+        return;
+    }
+
+    const rows = tableBody.querySelectorAll("tr");
+
+    let foundStudent = null;
+
+    rows.forEach(function (row) {
+
+        const studentName = row.cells[0].textContent.trim().toLowerCase();
+        const studentID = row.cells[1].textContent.trim().toLowerCase();
+
+        if (studentID === searchValue || studentName === searchValue) {
+            foundStudent = row;
+        }
+
+    });
+
+    if (foundStudent) {
+
+        // Populate the payment form
+        document.getElementById("studentName").value =
+            foundStudent.cells[0].textContent.trim();
+
+        document.getElementById("studentID").value =
+            foundStudent.cells[1].textContent.trim();
+
+        document.getElementById("tuitionFee").value =
+            foundStudent.cells[2].textContent.replace(/[^\d.]/g, "");  //(/[^\d.]/g, "") it acceppts digits and decimal number 
+
+        // Prepare for the additional payment
+        document.getElementById("amountPaid").value = "";
+        document.getElementById("paymentDate").value = "";
+
+        alert("Student found! Enter the additional payment.");
+
+    } else {
+
+        alert("Student not found. Check the name or Student ID.");
+
+    }
+
+});
